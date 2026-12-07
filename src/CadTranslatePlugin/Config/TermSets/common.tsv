@@ -1,0 +1,193 @@
+# 通用机械制造术语库（内置基础库，中文→英文）
+# 每行：原文<TAB>译文；# 开头的为注释
+垫片	gasket
+法兰	flange
+法兰盘	flange plate
+焊缝	weld seam
+焊接	welding
+焊条	welding electrode
+螺栓	bolt
+螺母	nut
+螺钉	screw
+垫圈	washer
+平垫圈	flat washer
+弹簧垫圈	spring washer
+销	pin
+开口销	cotter pin
+键	key
+键槽	keyway
+花键	spline
+轴承	bearing
+滚动轴承	rolling bearing
+滑动轴承	plain bearing
+轴承座	bearing housing
+齿轮	gear
+齿圈	ring gear
+大齿圈	girth gear
+小齿轮	pinion gear
+蜗杆	worm
+蜗轮	worm wheel
+轴	shaft
+主轴	main shaft
+空心轴	hollow shaft
+传动轴	drive shaft
+联轴器	coupling
+弹性联轴器	flexible coupling
+皮带轮	pulley
+三角带	V-belt
+链条	chain
+链轮	sprocket
+减速机	reducer
+减速器	speed reducer
+变速器	speed changer
+电机	motor
+电动机	electric motor
+液压缸	hydraulic cylinder
+油缸	oil cylinder
+气缸	pneumatic cylinder
+活塞	piston
+活塞杆	piston rod
+密封圈	sealing ring
+O型圈	O-ring
+油封	oil seal
+骨架油封	shaft seal
+密封装置	sealing device
+机架	frame
+机座	bed
+底座	base
+底座框架	base frame
+支架	bracket
+支座	support
+托架	cradle
+壳体	housing
+外壳	shell
+罩盖	cover
+端盖	end cover
+盖板	cover plate
+挡板	baffle plate
+隔板	partition plate
+护板	guard plate
+衬板	lining plate
+耐磨衬板	wear-resistant lining
+内筒	inner cylinder
+外筒	outer cylinder
+筒体	cylinder shell
+底板	bottom plate
+侧板	side plate
+顶板	top plate
+筋板	rib plate
+加强筋	stiffener
+角钢	angle steel
+槽钢	channel steel
+工字钢	I-beam
+钢板	steel plate
+厚板	thick plate
+薄板	thin plate
+圆钢	round steel
+方钢	square steel
+无缝钢管	seamless steel pipe
+焊接钢管	welded steel pipe
+材质	material
+材料	material
+碳钢	carbon steel
+低碳钢	low-carbon steel
+中碳钢	medium-carbon steel
+高碳钢	high-carbon steel
+合金钢	alloy steel
+不锈钢	stainless steel
+耐热钢	heat-resistant steel
+耐酸钢	acid-resistant steel
+铸铁	cast iron
+铸钢	cast steel
+铸件	casting
+锻件	forging
+锻钢	forged steel
+铜	copper
+黄铜	brass
+铝	aluminum
+铝合金	aluminum alloy
+热轧	hot rolling
+冷轧	cold rolling
+热处理	heat treatment
+淬火	quenching
+退火	annealing
+回火	tempering
+正火	normalizing
+渗碳	carburizing
+表面处理	surface treatment
+喷砂	sand blasting
+喷漆	painting
+涂装	coating
+镀锌	galvanizing
+防腐	anti-corrosion
+防锈	rust prevention
+除锈	derusting
+探伤	flaw detection
+无损检测	non-destructive testing
+焊接检验	weld inspection
+水压试验	hydrostatic test
+气密性试验	air tightness test
+试压	pressure test
+疲劳试验	fatigue test
+公差	tolerance
+配合	fit
+间隙	clearance
+过盈	interference
+形位公差	geometric tolerance
+尺寸公差	dimensional tolerance
+表面粗糙度	surface roughness
+粗糙度	roughness
+同轴度	coaxiality
+垂直度	perpendicularity
+平行度	parallelism
+平面度	flatness
+圆度	roundness
+圆柱度	cylindricity
+直线度	straightness
+位置度	position tolerance
+基准	datum
+基准面	datum plane
+尺寸标注	dimensioning
+尺寸	dimension
+视图	view
+主视图	front view
+俯视图	top view
+仰视图	bottom view
+左视图	left view
+右视图	right view
+剖视图	sectional view
+局部放大图	enlarged detail view
+装配	assembly
+装配图	assembly drawing
+零件图	part drawing
+安装	installation
+拆卸	disassembly
+调试	commissioning
+运行	running
+操作	operation
+维护	maintenance
+检修	overhaul
+保养	servicing
+润滑	lubrication
+加油	oiling
+密封	sealing
+泄漏	leakage
+渗漏	weeping
+振动	vibration
+噪声	noise
+噪音	noise
+温升	temperature rise
+压力	pressure
+流量	flow rate
+流速	flow velocity
+温度	temperature
+转速	rotation speed
+功率	power
+额定功率	rated power
+电压	voltage
+电流	current
+频率	frequency
+水	water
+冷却水	cooling water
+蒸汽	steam
+压缩空气	compressed air

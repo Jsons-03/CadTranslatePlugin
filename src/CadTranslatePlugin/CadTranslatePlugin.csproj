@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+
+  <!-- ========== E3 多版本兼容：AcadVersion 参数化 ==========
+       通过 -p:AcadVersion=2018|2019|2020|2021|2022|2023|2024 选择编译目标版本，
+       自动切换 .NET Framework 目标版本、AutoCAD 程序集目录，并注入 ACADxxxx 条件编译符号。
+       默认 2022（保持与既有构建命令一致）。各版本程序集目录可用 -p:AcadRootDir= 覆盖。 -->
+  <PropertyGroup>
+    <AcadVersion Condition="'$(AcadVersion)'==''">2022</AcadVersion>
+  </PropertyGroup>
+
+  <!-- 版本 → .NET Framework / 程序集目录 / 条件编译符号 映射 -->
+  <PropertyGroup Condition="'$(AcadVersion)'=='2018'">
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2018</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2018_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)'=='2019'">
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2019</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2019_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)'=='2020'">
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2020</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2020_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)'=='2021'">
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2021</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2021_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)'=='2022'">
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2022</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2022_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)'=='2023'">
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2023</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2023_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)'=='2024'">
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);ACAD2024</DefineConstants>
+    <AcadRootDir Condition="'$(AcadRootDir)'==''">E:\Autodesk\AutoCAD_2024_Simplified_Chinese_Win_64bit_dlm\x64\acad\PF\Root</AcadRootDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3A7B1C2E-5D8F-4A6B-9C1D-2E3F4A5B6C7D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CadTranslatePlugin</RootNamespace>
+    <AssemblyName>CadTranslatePlugin</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <!-- AutoCAD 2018-2024 均为 64 位进程，故目标平台用 x64（多版本一致） -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>7.3</LangVersion>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;$(DefineConstants)</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE;$(DefineConstants)</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- AutoCAD 托管 API 程序集（随 AcadVersion / AcadRootDir 指向对应版本） -->
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(AcadRootDir)\AcCoreMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AcDbMgd">
+      <HintPath>$(AcadRootDir)\AcDbMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(AcadRootDir)\AcMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Models\TranslateItem.cs" />
+    <Compile Include="Models\TranslationResult.cs" />
+    <Compile Include="Models\DimensionOverride.cs" />
+    <Compile Include="Config\AppConfig.cs" />
+    <Compile Include="Config\Terminology.cs" />
+    <Compile Include="Extractor\EntityFilter.cs" />
+    <Compile Include="Extractor\EntityExtractor.cs" />
+    <Compile Include="Translation\DeepSeekClient.cs" />
+    <Compile Include="Translation\BaiduTranslateClient.cs" />
+    <Compile Include="Translation\ITranslationEngine.cs" />
+    <Compile Include="Translation\TranslateOrchestrator.cs" />
+    <Compile Include="Translation\TranslationCache.cs" />
+    <Compile Include="Writer\EntityWriter.cs" />
+    <Compile Include="Writer\LayoutFitter.cs" />
+    <Compile Include="Writer\TokenGuard.cs" />
+    <Compile Include="Writer\TranslationHistory.cs" />
+    <Compile Include="Writer\IncrementalStore.cs" />
+    <Compile Include="Diagnostics\Logger.cs" />
+    <Compile Include="Diagnostics\DiagnosticPack.cs" />
+    <Compile Include="UI\UiStyle.cs" />
+    <Compile Include="UI\ConfigDialog.cs" />
+    <Compile Include="UI\PreviewDialog.cs" />
+    <Compile Include="UI\CorrectionDialog.cs" />
+    <Compile Include="UI\ActivationDialog.cs" />
+    <Compile Include="UI\MainPalette.cs" />
+    <Compile Include="Licensing\RsaLicense.cs" />
+    <Compile Include="Licensing\LicenseKeys.cs" />
+    <Compile Include="Licensing\MachineFingerprint.cs" />
+    <Compile Include="Licensing\LicenseManager.cs" />
+    <Compile Include="Plugin.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 内置专业术语库（方案C）：嵌入 DLL，随插件始终可用 -->
+    <EmbeddedResource Include="Config\TermSets\common.tsv" />
+    <EmbeddedResource Include="Config\TermSets\rotary-kiln.tsv" />
+    <EmbeddedResource Include="Config\TermSets\spanish.tsv" />
+    <EmbeddedResource Include="Config\TermSets\portuguese.tsv" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

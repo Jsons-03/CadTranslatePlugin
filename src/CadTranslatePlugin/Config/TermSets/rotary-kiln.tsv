@@ -1,0 +1,226 @@
+# 烘干设备与回转窑专业术语库（内置行业库，中文→英文）
+# 每行：原文<TAB>译文；# 开头的为注释
+烘干设备	drying equipment
+烘干机	dryer
+干燥机	drying machine
+干燥设备	drying equipment
+回转窑	rotary kiln
+回转窑筒体	rotary kiln shell
+筒体	shell
+回转筒体	rotating shell
+窑体	kiln body
+窑身	kiln barrel
+窑头	kiln head
+窑尾	kiln tail
+窑头罩	kiln hood
+窑尾罩	feed end housing
+窑衬	kiln lining
+窑皮	kiln coating
+托轮	support roller
+托轮组	support roller assembly
+轮带	tire
+轮带	tire ring
+滚圈	riding ring
+挡轮	thrust roller
+液压挡轮	hydraulic thrust roller
+挡料圈	retaining ring
+挡料圈	dam ring
+扬料板	lifting plate
+扬料板	lifting flights
+抄板	lifting board
+抄料板	scraper plate
+物料板	material lifting plate
+燃烧器	burner
+燃烧室	combustion chamber
+喷煤管	coal injection pipe
+喷油嘴	fuel nozzle
+热风炉	hot air furnace
+热源	heat source
+烟气	flue gas
+废气	exhaust gas
+引风机	induced draft fan
+鼓风机	blower
+排风机	exhaust fan
+除尘器	dust collector
+旋风除尘器	cyclone dust collector
+布袋除尘器	baghouse
+脉冲除尘器	pulse-jet dust collector
+预热器	preheater
+冷却机	cooler
+篦冷机	grate cooler
+进料口	feed inlet
+出料口	discharge outlet
+进料装置	feeding device
+出料装置	discharging device
+下料管	feed pipe
+溜槽	chute
+排灰管	ash discharge pipe
+料斗	hopper
+料仓	storage bin
+物料	material
+物料流	material flow
+料层	material bed
+料位	material level
+料位计	level gauge
+含水率	moisture content
+水分	moisture
+湿度	humidity
+蒸发	evaporation
+蒸发量	evaporation capacity
+干燥过程	drying process
+干燥段	drying zone
+过渡段	transition zone
+煅烧	calcination
+焙烧	roasting
+烧结	sintering
+熟料	clinker
+生料	raw meal
+结皮	crusting
+结圈	ring formation
+堵料	blockage
+积料	material build-up
+传热	heat transfer
+对流换热	convective heat transfer
+辐射换热	radiative heat transfer
+导热	heat conduction
+热效率	thermal efficiency
+热量	heat
+温度场	temperature field
+窑速	kiln speed
+转速	rpm
+倾斜度	inclination
+倾角	tilt angle
+轴向	axial direction
+径向	radial direction
+传动装置	drive unit
+主传动	main drive
+传动系统	drive system
+减速机	reducer
+齿轮箱	gearbox
+变频调速	variable frequency drive
+调速	speed regulation
+传动比	gear ratio
+支撑装置	support system
+液压系统	hydraulic system
+润滑系统	lubrication system
+润滑点	lubrication point
+冷却系统	cooling system
+冷却水系统	cooling water system
+密封	sealing
+端部密封	end sealing
+迷宫密封	labyrinth seal
+气封	air seal
+漏风	air leakage
+漏料	material leakage
+控制系统	control system
+电气系统	electrical system
+自动控制	automatic control
+温度控制	temperature control
+温控装置	temperature controller
+控制柜	control cabinet
+控制箱	control box
+仪表盘	instrument panel
+传感器	sensor
+热电偶	thermocouple
+温度计	thermometer
+压力表	pressure gauge
+流量计	flowmeter
+安全阀	safety valve
+安全装置	safety device
+联锁	interlock
+报警装置	alarm device
+报警器	alarm
+操作平台	operating platform
+检修平台	maintenance platform
+扶梯	ladder
+栏杆	railing
+护栏	guardrail
+走道	walkway
+通道	passageway
+检修门	access door
+观察窗	observation window
+人孔	manhole
+检查孔	inspection hole
+保温层	insulation layer
+隔热层	thermal insulation
+耐火衬里	refractory lining
+耐火砖	refractory brick
+浇注料	castable refractory
+锚固件	anchor
+产量	output
+产能	production capacity
+日产量	daily capacity
+年产量	annual capacity
+技术参数	technical parameters
+规格型号	specification
+外形尺寸	overall dimensions
+安装尺寸	installation dimensions
+重量	weight
+中心距	center distance
+筒体长度	shell length
+筒体直径	shell diameter
+产量范围	capacity range
+# --- 输送与绞龙 ---
+螺旋输送机	screw conveyor
+绞龙	auger
+螺旋轴	screw shaft
+螺旋叶片	screw flight
+进料绞龙	feed auger
+出料绞龙	discharge auger
+收料绞龙	material receiving auger
+中转绞龙	transfer auger
+螺旋壳体	auger housing
+提升机	bucket elevator
+斗式提升机	bucket elevator
+输送带	conveyor belt
+皮带输送机	belt conveyor
+刮板输送机	scraper conveyor
+给料机	feeder
+振动给料机	vibrating feeder
+电磁给料机	electromagnetic feeder
+圆盘给料机	disc feeder
+# --- 闭风与卸料 ---
+闭风器	airlock
+除尘闭风器	dust airlock
+锁气器	rotary airlock
+星形卸料阀	star valve
+旋转阀	rotary valve
+卸料阀	discharge valve
+密封出料器	sealed discharger
+卸料溜槽	discharge chute
+# --- 干燥工艺 ---
+滚筒烘干机	rotary dryer
+烘干滚筒	drying drum
+流化床干燥机	fluidized bed dryer
+气流干燥机	pneumatic conveying dryer
+喷雾干燥机	spray dryer
+热风干燥	hot air drying
+顺流干燥	co-current drying
+逆流干燥	counter-current drying
+干燥介质	drying medium
+载热体	heat carrier
+物料停留时间	residence time
+填充率	filling degree
+扬料装置	material lifting system
+料幕	material curtain
+# --- 除尘与排放 ---
+除尘效率	dust collection efficiency
+粉尘	dust
+粉尘浓度	dust concentration
+排放浓度	emission concentration
+达标排放	compliant emission
+除灰	ash removal
+排渣	slag discharge
+尾气	tail gas
+烟囱	chimney
+排放口	discharge port
+# --- 其他部件 ---
+磨损	wear
+耐磨损	wear-resistant
+换热器	heat exchanger
+余热回收	waste heat recovery
+热风循环	hot air recirculation
+膨胀节	expansion joint
+耐火浇注料	refractory castable
+挡风墙	wind shield
+

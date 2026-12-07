@@ -1,0 +1,410 @@
+# 中文→西班牙语 核心术语库（内置，目标语言为西班牙语时启用）
+# 每行：原文<TAB>译文；# 开头的为注释
+# ===== 通用机械制造 =====
+垫片	junta
+法兰	brida
+法兰盘	placa de brida
+焊缝	costura de soldadura
+焊接	soldadura
+焊条	electrodo de soldadura
+螺栓	perno
+螺母	tuerca
+螺钉	tornillo
+垫圈	arandela
+平垫圈	arandela plana
+弹簧垫圈	arandela elástica
+销	pasador
+开口销	pasador hendido
+键	chaveta
+键槽	chavetero
+花键	estriado
+轴承	rodamiento
+滚动轴承	rodamiento
+滑动轴承	cojinete liso
+轴承座	soporte de rodamiento
+齿轮	engranaje
+齿圈	corona dentada
+大齿圈	corona
+小齿轮	piñón
+蜗杆	tornillo sin fin
+蜗轮	rueda helicoidal
+轴	eje
+主轴	eje principal
+空心轴	eje hueco
+传动轴	eje de transmisión
+联轴器	acoplamiento
+弹性联轴器	acoplamiento elástico
+皮带轮	polea
+三角带	correa trapezoidal
+链条	cadena
+链轮	piñón de cadena
+减速机	reductor
+减速器	reductor de velocidad
+变速器	caja de cambios
+电机	motor
+电动机	motor eléctrico
+液压缸	cilindro hidráulico
+油缸	cilindro de aceite
+气缸	cilindro neumático
+活塞	pistón
+活塞杆	vástago de pistón
+密封圈	junta de sellado
+O型圈	junta tórica
+油封	retén de aceite
+骨架油封	retén de aceite
+密封装置	dispositivo de sellado
+机架	bastidor
+机座	bancada
+底座	base
+底座框架	bastidor base
+支架	soporte
+支座	apoyo
+托架	soporte
+壳体	carcasa
+外壳	carcasa
+罩盖	tapa
+端盖	tapa de extremo
+盖板	placa de cubierta
+挡板	placa deflectora
+隔板	placa separadora
+护板	placa protectora
+衬板	placa de revestimiento
+耐磨衬板	revestimiento resistente al desgaste
+内筒	cilindro interior
+外筒	cilindro exterior
+筒体	cuerpo cilíndrico
+底板	placa inferior
+侧板	placa lateral
+顶板	placa superior
+筋板	nervadura
+加强筋	nervadura de refuerzo
+角钢	perfil angular
+槽钢	perfil en U
+工字钢	perfil doble T
+钢板	placa de acero
+厚板	placa gruesa
+薄板	chapa fina
+圆钢	acero redondo
+方钢	acero cuadrado
+无缝钢管	tubo de acero sin costura
+焊接钢管	tubo de acero soldado
+材质	material
+材料	material
+碳钢	acero al carbono
+低碳钢	acero de bajo carbono
+中碳钢	acero de medio carbono
+高碳钢	acero de alto carbono
+合金钢	acero aleado
+不锈钢	acero inoxidable
+耐热钢	acero resistente al calor
+耐酸钢	acero resistente a ácidos
+铸铁	hierro fundido
+铸钢	acero fundido
+铸件	pieza fundida
+锻件	pieza forjada
+锻钢	acero forjado
+铜	cobre
+黄铜	latón
+铝	aluminio
+铝合金	aleación de aluminio
+热轧	laminado en caliente
+冷轧	laminado en frío
+热处理	tratamiento térmico
+淬火	temple
+退火	recocido
+回火	revenido
+正火	normalizado
+渗碳	cementación
+表面处理	tratamiento superficial
+喷砂	chorreado de arena
+喷漆	pintura
+涂装	revestimiento
+镀锌	galvanizado
+防腐	anticorrosión
+防锈	protección contra la oxidación
+除锈	eliminación de óxido
+探伤	detección de defectos
+无损检测	ensayo no destructivo
+焊接检验	inspección de soldadura
+水压试验	prueba hidrostática
+气密性试验	prueba de estanqueidad al aire
+试压	prueba de presión
+疲劳试验	prueba de fatiga
+公差	tolerancia
+配合	ajuste
+间隙	holgura
+过盈	interferencia
+形位公差	tolerancia geométrica
+尺寸公差	tolerancia dimensional
+表面粗糙度	rugosidad superficial
+粗糙度	rugosidad
+同轴度	coaxialidad
+垂直度	perpendicularidad
+平行度	paralelismo
+平面度	planicidad
+圆度	redondez
+圆柱度	cilindricidad
+直线度	rectitud
+位置度	tolerancia de posición
+基准	referencia
+基准面	plano de referencia
+尺寸标注	acotación
+尺寸	dimensión
+视图	vista
+主视图	vista principal
+俯视图	vista superior
+仰视图	vista inferior
+左视图	vista izquierda
+右视图	vista derecha
+剖视图	vista en sección
+局部放大图	vista de detalle ampliada
+装配	montaje
+装配图	plano de montaje
+零件图	plano de pieza
+安装	instalación
+拆卸	desmontaje
+调试	puesta en marcha
+运行	funcionamiento
+操作	operación
+维护	mantenimiento
+检修	revisión
+保养	conservación
+润滑	lubricación
+加油	engrase
+密封	sellado
+泄漏	fuga
+渗漏	filtración
+振动	vibración
+噪声	ruido
+噪音	ruido
+温升	aumento de temperatura
+压力	presión
+流量	caudal
+流速	velocidad de flujo
+温度	temperatura
+转速	velocidad de rotación
+功率	potencia
+额定功率	potencia nominal
+电压	tensión
+电流	corriente
+频率	frecuencia
+水	agua
+冷却水	agua de refrigeración
+蒸汽	vapor
+压缩空气	aire comprimido
+# ===== 烘干设备与回转窑 =====
+烘干设备	equipo de secado
+烘干机	secadora
+干燥机	secador
+干燥设备	equipo de secado
+回转窑	horno rotatorio
+回转窑筒体	cuerpo del horno rotatorio
+回转筒体	cuerpo giratorio
+窑体	cuerpo del horno
+窑身	barrilete del horno
+窑头	cabecera del horno
+窑尾	extremo trasero del horno
+窑头罩	campana de la cabecera del horno
+窑尾罩	campana del extremo trasero
+窑衬	revestimiento del horno
+窑皮	costra del horno
+托轮	rodillo de apoyo
+托轮组	conjunto de rodillos de apoyo
+轮带	aro de rodadura
+滚圈	anillo de rodadura
+挡轮	rodillo de empuje
+液压挡轮	rodillo de empuje hidráulico
+挡料圈	aro retenedor de material
+扬料板	placa elevadora
+抄板	placa de elevación
+抄料板	rasqueta de material
+燃烧器	quemador
+燃烧室	cámara de combustión
+喷煤管	tubería de inyección de carbón
+喷油嘴	boquilla de combustible
+热风炉	horno de aire caliente
+热源	fuente de calor
+烟气	gas de combustión
+废气	gas de escape
+引风机	ventilador de tiro inducido
+鼓风机	soplador
+排风机	ventilador de extracción
+除尘器	colector de polvo
+旋风除尘器	ciclón
+布袋除尘器	filtro de mangas
+脉冲除尘器	filtro de pulso
+预热器	precalentador
+冷却机	enfriador
+篦冷机	enfriador de rejilla
+进料口	boca de alimentación
+出料口	boca de descarga
+进料装置	dispositivo de alimentación
+出料装置	dispositivo de descarga
+下料管	tubería de alimentación
+溜槽	canal
+排灰管	tubería de evacuación de ceniza
+料斗	tolva
+料仓	silo
+物料	material
+物料流	flujo de material
+料层	capa de material
+料位	nivel de material
+料位计	medidor de nivel
+含水率	contenido de humedad
+水分	humedad
+湿度	humedad relativa
+蒸发	evaporación
+蒸发量	capacidad de evaporación
+干燥过程	proceso de secado
+干燥段	zona de secado
+过渡段	zona de transición
+煅烧	calcinación
+焙烧	tostación
+烧结	sinterización
+熟料	clínker
+生料	harina cruda
+结皮	formación de costra
+结圈	formación de anillo
+堵料	bloqueo de material
+积料	acumulación de material
+传热	transferencia de calor
+对流换热	transferencia de calor por convección
+辐射换热	transferencia de calor por radiación
+导热	conducción de calor
+热效率	eficiencia térmica
+热量	calor
+温度场	campo de temperatura
+窑速	velocidad del horno
+倾斜度	inclinación
+倾角	ángulo de inclinación
+轴向	dirección axial
+径向	dirección radial
+传动装置	unidad de transmisión
+主传动	transmisión principal
+传动系统	sistema de transmisión
+齿轮箱	caja de engranajes
+变频调速	variador de frecuencia
+调速	regulación de velocidad
+传动比	relación de transmisión
+支撑装置	sistema de soporte
+液压系统	sistema hidráulico
+润滑系统	sistema de lubricación
+润滑点	punto de lubricación
+冷却系统	sistema de refrigeración
+冷却水系统	sistema de agua de refrigeración
+端部密封	sellado de extremo
+迷宫密封	sello laberíntico
+气封	sello de aire
+漏风	fuga de aire
+漏料	fuga de material
+控制系统	sistema de control
+电气系统	sistema eléctrico
+自动控制	control automático
+温度控制	control de temperatura
+温控装置	controlador de temperatura
+控制柜	armario de control
+控制箱	caja de control
+仪表盘	panel de instrumentos
+传感器	sensor
+热电偶	termopar
+温度计	termómetro
+压力表	manómetro
+流量计	caudalímetro
+安全阀	válvula de seguridad
+安全装置	dispositivo de seguridad
+联锁	enclavamiento
+报警装置	dispositivo de alarma
+报警器	alarma
+操作平台	plataforma de operación
+检修平台	plataforma de mantenimiento
+扶梯	escalera
+栏杆	barandilla
+护栏	barandilla
+走道	pasarela
+通道	pasillo
+检修门	puerta de mantenimiento
+观察窗	ventana de observación
+人孔	boca de hombre
+检查孔	orificio de inspección
+保温层	capa de aislamiento
+隔热层	aislamiento térmico
+耐火衬里	revestimiento refractario
+耐火砖	ladrillo refractario
+浇注料	masa refractaria
+锚固件	anclaje
+产量	producción
+产能	capacidad de producción
+日产量	producción diaria
+年产量	producción anual
+技术参数	parámetros técnicos
+规格型号	especificación
+外形尺寸	dimensiones exteriores
+安装尺寸	dimensiones de instalación
+重量	peso
+中心距	distancia entre centros
+筒体长度	longitud del cilindro
+筒体直径	diámetro del cilindro
+产量范围	rango de capacidad
+# ===== 输送与绞龙 =====
+螺旋输送机	transportador de tornillo
+绞龙	sinfín
+螺旋轴	eje de tornillo
+螺旋叶片	paleta helicoidal
+进料绞龙	sinfín de alimentación
+出料绞龙	sinfín de descarga
+收料绞龙	sinfín de recepción
+中转绞龙	sinfín de transferencia
+螺旋壳体	carcasa del sinfín
+提升机	elevador de cangilones
+斗式提升机	elevador de cangilones
+输送带	cinta transportadora
+皮带输送机	transportador de cinta
+刮板输送机	transportador de rascador
+给料机	alimentador
+振动给料机	alimentador vibratorio
+电磁给料机	alimentador electromagnético
+圆盘给料机	alimentador de disco
+# ===== 闭风与卸料 =====
+闭风器	esclusa de aire
+除尘闭风器	esclusa de polvo
+锁气器	esclusa rotativa
+星形卸料阀	válvula de estrella
+旋转阀	válvula rotativa
+卸料阀	válvula de descarga
+密封出料器	descargador sellado
+卸料溜槽	canal de descarga
+# ===== 干燥工艺 =====
+滚筒烘干机	secador rotativo
+烘干滚筒	tambor de secado
+流化床干燥机	secador de lecho fluidizado
+气流干燥机	secador de transporte neumático
+喷雾干燥机	secador por pulverización
+热风干燥	secado con aire caliente
+顺流干燥	secado en co-corriente
+逆流干燥	secado en contracorriente
+干燥介质	medio de secado
+载热体	portador de calor
+物料停留时间	tiempo de residencia del material
+填充率	grado de llenado
+扬料装置	sistema de elevación de material
+料幕	cortina de material
+# ===== 除尘与排放 =====
+除尘效率	eficiencia de recolección de polvo
+粉尘	polvo
+粉尘浓度	concentración de polvo
+排放浓度	concentración de emisión
+达标排放	emisión conforme a norma
+除灰	extracción de ceniza
+排渣	evacuación de escoria
+尾气	gas residual
+烟囱	chimenea
+排放口	puerto de emisión
+# ===== 其他部件 =====
+磨损	desgaste
+耐磨损	resistente al desgaste
+换热器	intercambiador de calor
+余热回收	recuperación de calor residual
+热风循环	recirculación de aire caliente
+膨胀节	junta de expansión
+耐火浇注料	hormigón refractario
+挡风墙	pantalla de viento

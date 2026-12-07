@@ -1,0 +1,162 @@
+# 中文→巴西葡萄牙语 核心术语库（内置，目标语言为葡萄牙语（巴西）时启用）
+# 每行：原文<TAB>译文；# 开头的为注释
+# ===== 通用机械制造 =====
+垫片	junta
+法兰	flange
+法兰盘	disco de flange
+焊缝	cordão de solda
+焊接	soldagem
+焊条	eletrodo de solda
+螺栓	parafuso
+螺母	porca
+螺钉	parafuso
+垫圈	arruela
+平垫圈	arruela plana
+弹簧垫圈	arruela de mola
+销	pino
+开口销	contrapino
+键	chaveta
+键槽	rasgo de chaveta
+轴承	rolamento
+滚动轴承	rolamento
+轴承座	mancal
+齿轮	engrenagem
+齿圈	coroa dentada
+大齿圈	coroa
+小齿轮	pinhão
+蜗杆	sem-fim
+蜗轮	roda helicoidal
+减速机	redutor
+联轴器	acoplamento
+制动器	freio
+离合器	embreagem
+链轮	roda dentada
+链条	corrente
+皮带	correia
+皮带轮	polia
+三角带	correia em V
+轴	eixo
+主轴	eixo principal
+空心轴	eixo oco
+托辊	rolo de apoio
+滚筒	tambor
+机架	estrutura
+底座	base
+支架	suporte
+立柱	coluna
+密封	vedação
+密封圈	anel de vedação
+油封	retentor
+润滑	lubrificação
+润滑油	óleo lubrificante
+润滑脂	graxa
+表面处理	tratamento superficial
+涂装	pintura
+镀锌	galvanização
+喷砂	jateamento
+不锈钢	aço inoxidável
+碳钢	aço carbono
+铸铁	ferro fundido
+铸钢	aço fundido
+铝	alumínio
+铜	cobre
+耐磨	resistente ao desgaste
+耐高温	resistente a alta temperatura
+保温	isolamento térmico
+耐火砖	tijolo refratário
+# ===== 烘干 / 回转窑 / 炭化 =====
+回转窑	forno rotativo
+滚筒烘干机	secador rotativo
+烘干机	secador
+干燥机	secador
+炭化炉	forno de carbonização
+炭化	carbonização
+热解	pirólise
+生物质	biomassa
+生物质颗粒	pellet de biomassa
+木屑	serragem
+甘蔗渣	bagaço de cana
+橄榄果渣	bagaço de oliva
+葡萄渣	bagaço de uva
+棕榈壳	casca de palmiste
+椰壳	casca de coco
+稻壳	casca de arroz
+煤	carvão
+煤粉	carvão pulverizado
+污泥	lodo
+沼渣	resíduo de digestão anaeróbia
+有机肥	fertilizante orgânico
+进料口	boca de alimentação
+出料口	saída de descarga
+喂料机	alimentador
+螺旋输送机	transportador helicoidal
+皮带输送机	transportador de correia
+斗式提升机	elevador de caçambas
+刮板输送机	transportador de raspadores
+燃烧器	queimador
+引风机	ventilador de exaustão
+鼓风机	soprador
+除尘器	coletor de poeira
+布袋除尘器	filtro de mangas
+旋风分离器	ciclone
+湿式除尘器	lavador de gases
+换热器	trocador de calor
+冷凝器	condensador
+管道	tubulação
+阀门	válvula
+弯头	curva
+三通	tê
+扬料板	placas de elevação
+窑筒体	corpo do forno
+轮带	aro de sustentação
+托轮	rolete de apoio
+挡轮	rolete de encosto
+窑头	fornalha frontal
+窑尾	extremidade de alimentação
+# ===== 电气 / 控制 =====
+电机	motor elétrico
+减速电机	motorredutor
+变频器	inversor de frequência
+控制柜	painel de controle elétrico
+配电柜	quadro de distribuição
+启动柜	quadro de partida
+PLC	CLP
+触摸屏	IHM
+温度传感器	sensor de temperatura
+压力表	manômetro
+热电偶	termopar
+接触器	contator
+断路器	disjuntor
+继电器	relé
+电缆	cabo elétrico
+接地	aterramento
+# ===== 图纸 / 商务字段 =====
+图纸	desenho
+图号	número do desenho
+比例	escala
+材料	material
+数量	quantidade
+重量	peso
+尺寸	dimensões
+名称	descrição
+备注	observação
+版本	revisão
+设计	projeto de engenharia
+制造	fabricação
+客户	cliente
+项目	projeto
+技术要求	requisitos técnicos
+明细表	lista de materiais
+装配图	desenho de montagem
+零件图	desenho de peça
+安装	instalação
+调试	comissionamento
+试运行	operação de teste
+产能	capacidade de produção
+处理量	capacidade de processamento
+含水率	teor de umidade
+热值	poder calorífico
+温度	temperatura
+压力	pressão
+转速	rotação
+功率	potência
