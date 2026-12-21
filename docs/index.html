@@ -170,6 +170,25 @@
   .kbd{font-family:Consolas,monospace;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px;font-size:12.5px}
   @media(max-width:860px){.buybox{grid-template-columns:1fr;padding:28px 22px;gap:22px}}
 
+  /* ---------- 收款二维码 / QQ 联系 ---------- */
+  .paywrap{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .paycard{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:20px;display:flex;gap:20px;align-items:center;transition:.2s}
+  .paycard:hover{border-color:#B9C7DA;box-shadow:var(--shadow)}
+  .paycard > img{width:200px;height:auto;border-radius:10px;border:1px solid var(--line2);background:#fff;flex:none;display:block}
+  .paycard h4{margin:10px 0 6px;font-size:17px;font-weight:800}
+  .paycard p{margin:0 0 8px;color:#43526a;font-size:13.5px;line-height:1.65}
+  .paycard p:last-child{margin-bottom:0}
+  .pay-tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--navy-soft);color:var(--navy)}
+  .pay-tag.wx{background:#E7F7EC;color:#128A43}
+  .pay-tag.ali{background:#E8F1FF;color:#1677FF}
+  .paycard.qq{grid-column:1/-1;border-color:var(--card-line);background:var(--card)}
+  .qq-num{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:.5px;margin:4px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .qq-copy{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;border-radius:8px;padding:4px 11px;cursor:pointer;font-family:inherit}
+  .qq-copy:hover{border-color:var(--navy);background:var(--surface)}
+  .pay-note{margin-top:16px;background:#fff;border:1px dashed #BCC9DA;border-radius:12px;padding:14px 18px;font-size:13.5px;color:#43526a}
+  .pay-note b{color:var(--navy)}
+  @media(max-width:760px){.paywrap{grid-template-columns:1fr}.paycard{flex-direction:column;text-align:center;gap:14px}.paycard.qq{grid-column:auto}.qq-num{justify-content:center;font-size:21px}}
+
   /* ---------- 安装 / FAQ ---------- */
   #install{background:#fff}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -433,14 +452,54 @@
       <p>全程人工签发，通常当天完成；激活码绑定你的电脑，离线可用。</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="n">1</div><h3>选套餐并联系我们</h3><p>点上方「购买此套餐」选中版本，通过<strong>邮件</strong>或 <strong>GitHub Issue</strong> 发送购买意向，我们回复收款方式并确认订单。</p></div>
-      <div class="step reveal"><div class="n">2</div><h3>付款</h3><p>支持微信 / 支付宝 / 对公转账；企业版可开普票或专票。付款后我们会给你下单编号。</p></div>
+      <div class="step reveal"><div class="n">1</div><h3>选套餐并联系我们</h3><p>点上方「购买此套餐」选中版本，通过 <strong>QQ（28458161333）</strong>、邮件或 GitHub Issue 发送购买意向，我们确认订单与收款方式。</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>扫码付款</h3><p>直接扫下方<strong>微信 / 支付宝</strong>收款码付款（企业版可对公转账、开普票或专票）；付款后把截图发给我们，确认后给你下单编号。</p></div>
       <div class="step reveal"><div class="n">3</div><h3>发送本机机器码</h3><p>安装插件，打开主面板点顶部「授权」状态胶囊（或命令 <code>CADTSETUP</code>），在「授权激活」窗口点「复制机器码」发给我们。</p></div>
       <div class="step reveal"><div class="n">4</div><h3>粘贴激活码完成激活</h3><p>收到激活码后粘贴到「授权激活」窗口，点「激活」即解锁。全程 1 对 1 售后，出问题输入 <code>CADTDIAG</code> 发诊断包即可定位。</p></div>
     </div>
 
+    <!-- 收款二维码 / QQ 联系 -->
+    <div class="sec-head" style="margin-top:54px;margin-bottom:0">
+      <span class="kicker">扫码付款 · 联系咨询</span>
+      <h2 style="font-size:26px">微信 / 支付宝扫码付款，有问题加 QQ</h2>
+      <p>付款前请先点上方套餐卡片确认所选版本；付款时可在备注里写明套餐名称。</p>
+    </div>
+    <div class="paywrap">
+      <div class="paycard reveal">
+        <img src="./pay/wechat-pay.webp" alt="微信支付收款二维码" loading="lazy">
+        <div>
+          <span class="pay-tag wx">微信支付 · 推荐</span>
+          <h4>微信扫码付款</h4>
+          <p>打开微信「扫一扫」，扫描收款码即可付款；付款时请备注所选套餐（如：个人版·永久）。</p>
+          <p style="margin:0;color:var(--text);font-weight:700">收款人：Jason(**永)</p>
+        </div>
+      </div>
+      <div class="paycard reveal">
+        <img src="./pay/alipay.webp" alt="支付宝收款二维码" loading="lazy">
+        <div>
+          <span class="pay-tag ali">支付宝</span>
+          <h4>支付宝扫码付款</h4>
+          <p>打开支付宝「扫一扫」，扫描收款码即可付款；付款时请备注所选套餐（如：年租版 / 企业版）。</p>
+          <p style="margin:0;color:var(--text);font-weight:700">收款人：杰森小书屋(**永)</p>
+        </div>
+      </div>
+      <div class="paycard qq reveal">
+        <img src="./pay/qq-contact.webp" alt="QQ 联系二维码" loading="lazy">
+        <div>
+          <span class="pay-tag">售后咨询 · QQ</span>
+          <h4>有任何问题，欢迎加 QQ 联系沟通</h4>
+          <div class="qq-num"><span>QQ：28458161333</span><button class="qq-copy" type="button" data-copy="28458161333">复制 QQ 号</button></div>
+          <p>购买咨询、付款确认、开票、安装激活、换机重签——任何问题都可以直接加 QQ（昵称：Jason）沟通，也可以用手机 QQ 扫描左侧二维码加好友。</p>
+          <p style="color:var(--muted)">付款后请把「付款截图 + 所选套餐 + 本机机器码 + 开票需求（选填）」发给 QQ 或商务邮箱，我们会尽快为你签发激活码。</p>
+        </div>
+      </div>
+    </div>
+    <div class="pay-note">
+      <b>付款提醒：</b>付款前请先与我们确认所选套餐和金额（个人版·永久首发 <b>¥299</b>、年租版 <b>¥199/年</b>、企业版 <b>¥699/台 · 5 台起</b>）；企业采购/渠道合作、对公转账与开票请先联系 QQ 或邮件确认。付款后请保留付款截图作为凭证。
+    </div>
+
     <!-- 下单区 -->
-    <div class="buybox" id="buy">
+    <div class="buybox" id="buy" style="margin-top:26px">
       <div>
         <h3>立即购买 / 获取激活码</h3>
         <p>点上方任意套餐的「购买此套餐」会自动带上所选版本；也可以直接把需求发到下面任一渠道。</p>
@@ -448,13 +507,14 @@
         <div><span class="chosen-pill" id="chosenPlan">尚未选择套餐（可点击上方定价卡片选择）</span></div>
         <div class="buy-small" style="margin-top:16px">
           商务邮箱：<a href="mailto:minyong.business@gmail.com" style="color:var(--gold)">minyong.business@gmail.com</a> · 24 小时内回复<br>
+          QQ 咨询：<b style="color:var(--gold)">28458161333（Jason）</b> · 有任何问题可加 QQ 联系沟通<br>
           邮件里请写明：套餐、开票需求（选填）、你的机器码（可在插件「授权激活」窗口复制）。
         </div>
       </div>
       <div class="buy-actions">
         <a class="btn btn-gold" id="mailBtn" href="mailto:minyong.business@gmail.com?subject=%5B%E8%B4%AD%E4%B9%B0%E5%92%A8%E8%AF%A2%5D%20CAD%20%E4%B8%80%E9%94%AE%E7%BF%BB%E8%AF%91%E6%8F%92%E4%BB%B6">✉ 邮件下单 / 咨询（推荐）</a>
         <a class="btn btn-ghost" id="issueBtn" href="https://github.com/Jsons-03/CadTranslatePlugin/issues/new" target="_blank" rel="noopener">在 GitHub 提交购买意向</a>
-        <div class="buy-small">提示：GitHub Issue 是公开的，请勿在其中填写机器码、手机号等个人信息，敏感信息请走邮件。企业批量采购/渠道合作请在邮件标题注明「企业采购」或「渠道合作」。</div>
+        <div class="buy-small">提示：GitHub Issue 是公开的，请勿在其中填写机器码、手机号等个人信息；付款截图、机器码等敏感信息请走 QQ 或邮件。企业批量采购/渠道合作请在邮件标题注明「企业采购」或「渠道合作」。</div>
       </div>
     </div>
   </div>
@@ -613,6 +673,27 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
+
+  // 复制 QQ 号
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
 })();
 </script>
 </body>
