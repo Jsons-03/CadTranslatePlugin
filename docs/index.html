@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAD 一键翻译插件 · 官网 | 中文图纸一键翻英文 / 西语 / 巴葡</title>
+<meta name="description" content="面向设备出口与海外项目的 AutoCAD 图纸翻译插件：整图一键翻译、排版不压图、行业术语库、改图只翻改动处。30 天免费试用，个人版 ¥399 一次买断（首发 ¥299）。">
+<meta property="og:title" content="CAD 一键翻译插件 · 中文图纸一键翻英文 / 西语 / 巴葡">
+<meta property="og:description" content="整图一键翻译 · 排版不压图 · 改图只翻改动处 · 行业术语库。30 天免费试用，一次买断。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310365F'/%3E%3Cpath d='M14 8h24l12 12v36H14z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M38 8l12 12H38z' fill='%23F5C928'/%3E%3Ctext x='20' y='38' font-size='18' font-weight='700' fill='%23fff' font-family='Microsoft YaHei,sans-serif'%3E%E6%96%87%3C/text%3E%3Ctext x='20' y='55' font-size='18' font-weight='700' fill='%23F5C928' font-family='Arial,sans-serif'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#10365F; --navy2:#1A4577; --navy0:#0A2440; --navy-soft:#E4ECF5;
+    --gold:#F5C928; --gold-deep:#D9A900; --warm:#FFF0CC; --card:#FFFAEB; --card-line:#EBD9A0;
+    --surface:#F4F7FB; --line:#D8DEE8; --line2:#E3E8EF;
+    --text:#101A2A; --muted:#66748A; --ok:#1F9D6B; --warn:#C77700; --err:#D14343;
+    --radius:14px; --maxw:1140px;
+    --shadow:0 10px 30px rgba(16,54,95,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy);text-decoration:none}
+  img,svg{display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap;font-family:inherit}
+  .btn-primary{background:linear-gradient(180deg,#1A4577,#10365F);color:#fff;box-shadow:0 6px 16px rgba(16,54,95,.28)}
+  .btn-primary:hover{background:linear-gradient(180deg,#215286,#164272);transform:translateY(-1px)}
+  .btn-gold{background:var(--gold);color:var(--navy0)}
+  .btn-gold:hover{background:#FFD84A;transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-line{background:#fff;color:var(--navy);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--navy);background:var(--surface)}
+  .btn-sm{padding:9px 16px;font-size:14px;border-radius:8px}
+
+  /* ---------- 顶栏 ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+  .nav{display:flex;align-items:center;gap:26px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);letter-spacing:.2px}
+  .brand svg{width:34px;height:34px}
+  .brand small{font-weight:600;color:var(--muted);font-size:12px;margin-left:2px}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:#33425a;font-weight:600}
+  .nav-links a:hover{color:var(--navy)}
+  .nav .btn{margin-left:4px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 82% -8%,#1E538F 0%,rgba(30,83,143,0) 62%),linear-gradient(165deg,#0C2B4D 0%,#10365F 52%,#0A2440 100%);color:#fff;padding:76px 0 86px}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25));pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(245,201,40,.14);border:1px solid rgba(245,201,40,.45);color:var(--gold);font-weight:700;font-size:13.5px;letter-spacing:.4px}
+  .hero h1{font-size:46px;line-height:1.22;margin:20px 0 16px;font-weight:800;letter-spacing:.5px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lead{font-size:17.5px;color:#C9D7E8;margin:0 0 30px;max-width:560px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+  .fact b{display:block;font-size:21px;color:#fff;font-weight:800}
+  .fact span{font-size:13px;color:#9FB3CA}
+
+  /* 示意窗口（Hero 右侧） */
+  .mock{background:#fff;color:var(--text);border-radius:16px;box-shadow:0 26px 60px rgba(0,0,0,.36);overflow:hidden;width:100%;max-width:400px;margin-left:auto;border:1px solid rgba(255,255,255,.25)}
+  .mock-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line2);background:#FBFCFE}
+  .mock-h .t{font-weight:800;font-size:14.5px;margin-left:4px}
+  .mock-h .v{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--navy);background:var(--warm);border:1px solid var(--card-line);padding:2px 9px;border-radius:999px}
+  .mock-b{padding:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#2b3a50}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .mock-btn{background:linear-gradient(180deg,#1A4577,#10365F);color:#fff;border-radius:9px;padding:12px 16px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 14px rgba(16,54,95,.3)}
+  .mock-btn .tri{color:var(--gold);font-size:12px}
+  .mock-btn small{margin-left:auto;font-weight:600;font-size:11px;opacity:.75}
+  .mock-card{margin-top:12px;background:var(--card);border:1px solid var(--card-line);border-radius:10px;padding:10px 12px;font-size:12px}
+  .mock-card .sum{font-weight:700}
+  .mock-card .sum i{font-style:normal;font-weight:800}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .err{color:var(--err)} .muted{color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:var(--line2);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#10365F 88%,var(--gold) 88%)}
+  @media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.mock{margin:8px auto 0}.hero h1{font-size:34px}.hero{padding:52px 0 60px}}
+  @media(max-width:480px){.hero h1{font-size:29px}.hero p.lead{font-size:16px}.eyebrow{font-size:12px;padding:5px 11px}.wrap{padding:0 16px}.brand{font-size:16px}.brand small{display:none}.hero-facts{gap:18px 22px}.sec-head h2{font-size:26px}}
+
+  /* ---------- 通用 section ---------- */
+  section{padding:74px 0}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 44px}
+  .sec-head h2{font-size:32px;font-weight:800;margin:0 0 12px;letter-spacing:.3px}
+  .sec-head p{color:var(--muted);font-size:16px;margin:0}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:2px;color:var(--navy);background:var(--navy-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+
+  /* 对比条 */
+  .compare{background:var(--surface);padding:34px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .compare .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center}
+  .cmp{padding:16px 20px;border-radius:12px;background:#fff;border:1px solid var(--line2)}
+  .cmp small{display:block;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+  .cmp b{display:block;font-size:18px;margin:4px 0 2px}
+  .cmp span{font-size:13.5px;color:var(--muted)}
+  .cmp.bad b{color:var(--err)}
+  .cmp.good{border-color:var(--card-line);background:var(--card)}
+  .cmp.good b{color:var(--navy)}
+  .vs{font-weight:900;color:var(--muted);font-size:15px}
+  @media(max-width:760px){.compare .wrap{grid-template-columns:1fr}.vs{text-align:center}}
+
+  /* 功能卡 */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{background:#fff;border:1px solid var(--line2);border-radius:var(--radius);padding:26px 24px;transition:.2s}
+  .feat:hover{border-color:#B9C7DA;box-shadow:var(--shadow);transform:translateY(-2px)}
+  .fi{width:44px;height:44px;border-radius:11px;background:var(--navy-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .fi svg{width:23px;height:23px}
+  .feat h3{margin:0 0 8px;font-size:17.5px;font-weight:800}
+  .feat p{margin:0;color:#43526a;font-size:14.5px}
+  .feat .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--warn);background:var(--warm);border:1px solid var(--card-line);padding:2px 9px;border-radius:999px}
+  @media(max-width:960px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+
+  /* ---------- 定价 ---------- */
+  #pricing{background:linear-gradient(180deg,#F7F9FC,#EEF3F9)}
+  .promo{display:flex;justify-content:center;margin:-8px 0 30px}
+  .promo span{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(16,54,95,.22)}
+  .promo b{color:var(--gold)}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+  .plan{position:relative;background:#fff;border:1px solid var(--line2);border-radius:16px;padding:26px 22px 24px;display:flex;flex-direction:column;transition:.2s}
+  .plan:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .plan h3{margin:0;font-size:17px;font-weight:800}
+  .plan .sub{color:var(--muted);font-size:13px;margin:4px 0 16px;min-height:38px}
+  .price{display:flex;align-items:baseline;gap:4px;margin-bottom:2px}
+  .price .cur{font-size:18px;font-weight:800;color:var(--navy)}
+  .price .num{font-size:40px;font-weight:900;color:var(--navy);letter-spacing:-.5px;line-height:1}
+  .price .per{font-size:13.5px;color:var(--muted);font-weight:600;margin-left:2px}
+  .old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-right:8px}
+  .plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;font-size:14px;color:#33425a}
+  .plan li{display:flex;gap:8px;align-items:flex-start}
+  .plan li svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--ok)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan.hot{border:2px solid var(--navy);background:linear-gradient(180deg,#fff 0%,#FFFDF5 100%);box-shadow:0 18px 40px rgba(16,54,95,.16)}
+  .badge-hot{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy0);font-size:12.5px;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .plan .save{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;color:#fff;background:var(--err);padding:1px 8px;border-radius:999px;vertical-align:middle}
+  @media(max-width:1040px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.plans{grid-template-columns:1fr}.plan.hot{order:-1}}
+
+  .extras{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .extra{background:rgba(255,255,255,.75);border:1px dashed #BCC9DA;border-radius:12px;padding:16px 18px}
+  .extra b{display:block;font-size:14.5px}
+  .extra span{font-size:13px;color:var(--muted)}
+  .extra em{font-style:normal;font-weight:800;color:var(--navy)}
+  @media(max-width:900px){.extras{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.extras{grid-template-columns:1fr}}
+  .price-note{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* ---------- 购买流程 ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+  .step{position:relative;background:#fff;border:1px solid var(--line2);border-radius:var(--radius);padding:24px 20px 20px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;font-size:13.5px;color:#43526a}
+  .step code{background:var(--surface);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-size:12.5px;color:var(--navy);font-family:Consolas,"Courier New",monospace}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+  #buy{padding-top:20px}
+  .buybox{margin-top:34px;background:linear-gradient(160deg,#0E3057 0%,#10365F 55%,#0B2948 100%);color:#fff;border-radius:20px;padding:38px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative;overflow:hidden}
+  .buybox::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+  .buybox > *{position:relative}
+  .buybox h3{margin:0 0 10px;font-size:25px;font-weight:800}
+  .buybox p{color:#C9D7E8;margin:0 0 8px;font-size:15px}
+  .buybox .chosen{margin:18px 0 6px;font-size:13.5px;color:#9FB3CA}
+  .chosen-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(245,201,40,.14);border:1px solid rgba(245,201,40,.5);color:var(--gold);font-weight:800;padding:8px 16px;border-radius:10px;font-size:15px}
+  .buy-actions{display:flex;flex-direction:column;gap:12px}
+  .buy-actions .btn{width:100%}
+  .buy-small{font-size:12.5px;color:#9FB3CA;line-height:1.6;margin-top:4px}
+  .kbd{font-family:Consolas,monospace;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px;font-size:12.5px}
+  @media(max-width:860px){.buybox{grid-template-columns:1fr;padding:28px 22px;gap:22px}}
+
+  /* ---------- 安装 / FAQ ---------- */
+  #install{background:#fff}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .panel{background:#fff;border:1px solid var(--line2);border-radius:var(--radius);padding:28px}
+  .panel h3{margin:0 0 16px;font-size:19px}
+  .ol{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px;color:#33425a}
+  .spec{margin:18px 0 0;border-top:1px dashed var(--line);padding-top:16px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13.5px}
+  .spec dt{color:var(--muted);font-weight:700}
+  .spec dd{margin:0}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+
+  .faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+  details{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:0 20px;transition:.2s}
+  details[open]{border-color:#B9C7DA;box-shadow:0 6px 18px rgba(16,54,95,.06)}
+  summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:17px 0;list-style:none;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy-soft);color:var(--navy);font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:15px;transition:.2s}
+  details[open] summary::before{content:"–";background:var(--navy);color:var(--gold)}
+  details .a{padding:0 0 18px 32px;color:#43526a;font-size:14.5px}
+  details .a p{margin:0 0 8px}
+
+  /* ---------- CTA 底栏 ---------- */
+  .cta-final{background:linear-gradient(165deg,#10365F,#0A2440);color:#fff;text-align:center;padding:64px 0}
+  .cta-final h2{font-size:30px;margin:0 0 10px;font-weight:800}
+  .cta-final p{color:#C9D7E8;margin:0 0 26px}
+  .cta-final .hero-cta{justify-content:center}
+
+  footer{background:#0A1D33;color:#8FA6C0;font-size:13.5px;padding:30px 0}
+  footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer a{color:#C9D7E8}
+  footer a:hover{color:var(--gold)}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- 品牌 SVG 符号 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#10365F"/>
+    <path d="M13 7h25l13 13v37H13z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M38 7l13 13H38z" fill="#F5C928"/>
+    <text x="19" y="37" font-size="18" font-weight="800" fill="#fff" font-family="Microsoft YaHei,PingFang SC,sans-serif">文</text>
+    <text x="19" y="55" font-size="18" font-weight="800" fill="#F5C928" font-family="Arial,sans-serif">A</text>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg>CAD 一键翻译<small>v1.25</small></a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#pricing">定价</a>
+      <a href="#how">购买流程</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-line btn-sm" href="#buy">立即购买</a>
+  </div>
+</header>
+
+<div id="top"></div>
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">◆ 面向设备出口与海外项目的 AutoCAD 图纸翻译插件</span>
+      <h1>中文 CAD 图纸<br>一键翻成<em>英文 / 西语 / 巴葡</em></h1>
+      <p class="lead">整图一键翻译、排版不压图、术语按你的来、改图只翻改动处。一次买断，翻译引擎用你自己的 API Key，不抽成、不经手。</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="https://github.com/Jsons-03/CadTranslatePlugin/releases/latest" target="_blank" rel="noopener">▼ 免费下载试用（30 天）</a>
+        <a class="btn btn-ghost" href="#pricing">查看定价</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>30 天</b><span>全功能免费试用</span></div>
+        <div class="fact"><b>一次买断</b><span>不按月订阅</span></div>
+        <div class="fact"><b>4 种语言</b><span>中 / 英 / 西 / 巴葡</span></div>
+        <div class="fact"><b>本地运行</b><span>无需服务器、无需管理员权限</span></div>
+      </div>
+    </div>
+    <!-- 主面板示意（与插件 v1.24+ 品牌界面一致） -->
+    <div class="mock" aria-hidden="true">
+      <div class="mock-h">
+        <svg width="24" height="24"><use href="#logo"/></svg>
+        <span class="t">CAD 一键翻译</span>
+        <span class="v">v1.25.0</span>
+      </div>
+      <div class="mock-b">
+        <div class="chips">
+          <span class="chip"><i class="dot" style="background:#1F9D6B"></i>百度翻译</span>
+          <span class="chip">中文 → English</span>
+          <span class="chip"><i class="dot" style="background:#C77700"></i>试用 · 剩 23 天</span>
+          <span class="chip">术语库 3组·406条</span>
+          <span class="chip">缓存 开</span>
+          <span class="chip">增量 开</span>
+        </div>
+        <div class="mock-btn"><span class="tri">▶</span>开始翻译（全图）<small>Ctrl+Enter</small></div>
+        <div class="mock-card">
+          <span class="muted">上次翻译</span><br>
+          <span class="sum"><i class="ok">成功 128</i> · <i class="muted">跳过 12</i> · <i class="err">失败 3</i> · <i class="warn">缓存 57</i></span>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 成本对比 ================= -->
+<div class="compare">
+  <div class="wrap">
+    <div class="cmp bad">
+      <small>人工翻译图纸</small>
+      <b>约 ¥300–800 / 张 · 等 2–3 天</b>
+      <span>改一版再翻一遍，费用重来；术语各人各译法。</span>
+    </div>
+    <div class="vs">VS</div>
+    <div class="cmp good">
+      <small>CAD 一键翻译插件</small>
+      <b>几分钟翻完整图 · 改图只翻改动处</b>
+      <span>翻译引擎用你自己的 Key，按量计费；软件一次买断，一两张图的人工费就回本。</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 功能 ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">核心能力</span>
+      <h2>不是“把字翻出来”，是翻完能直接发给国外客户</h2>
+      <p>读得懂图纸对象，写得回原位，排版、字体、术语全部照顾到。</p>
+    </div>
+    <div class="grid3">
+      <div class="feat reveal">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>整图一键翻译</h3>
+        <p>模型空间 + 全部布局 + 块定义递归：单行/多行文字、属性块、标注、表格单元格、多重引线一次覆盖。主面板按 <b>Ctrl+Enter</b> 即可开翻。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16l3-6 3 3 4-7"/></svg></div>
+        <h3>排版不压图、表格不溢出</h3>
+        <p>先量原文字宽再写译文：超宽时逐级缩小字高（最低 0.75 倍）再压宽度因子；多行文字自动换行；表格单元格按列宽自适应。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><path d="M12 8v4l2.5 1.5"/></svg></div>
+        <h3>改图只翻改动处</h3>
+        <p>图纸旁自动记录每条译文的图元句柄：客户改了两三处标注，第二次只重翻那几处，不重复烧 API 钱；需要全量重翻勾选即可。支持“撤销上次翻译”。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h5M9 12h5"/></svg></div>
+        <h3>行业术语库，全图一个译法</h3>
+        <p>内置机械制造 / 烘干设备·回转窑等专业术语（中英、中西、中巴葡），翻译前约束 + 译后强制替换。支持自定义术语表，<b>可直接导入 Excel</b>（.xlsx / .xlsm / .xls）与 CSV。</p>
+        <span class="tag">v1.25 新增 Excel 导入</span>
+      </div>
+      <div class="feat reveal">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4.4-3.4 7.4-8 8-4.6-.6-8-3.6-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>双引擎，Key 自己掌握</h3>
+        <p>百度翻译（默认，稳定便宜）或 DeepSeek（长句与行业术语更准）自由切换。API Key 用 Windows 当前用户加密后存在你本机，不经过任何第三方服务器。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v6h6"/><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8z"/><path d="M8 14h8M8 17h5"/></svg></div>
+        <h3>交付细节与售后工具</h3>
+        <p>宋体/仿宋/黑体及常见 SHX 字体自动映射 Arial（独立样式，不动原图）；出问题输入 <b>CADTDIAG</b> 一键生成脱敏诊断包，<b>CADTSCAN</b> 图纸文字普查，<b>CADTCACHE</b> 缓存管理。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 定价 ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">定价</span>
+      <h2>按你的定价体系，明码标价</h2>
+      <p>软件一次买断，翻译引擎费用由你直接付给服务商；我们不经手、不抽成。</p>
+    </div>
+    <div class="promo"><span>🔥 首发种子价：个人版永久 <b>¥299</b>，限前 50 台，之后恢复 ¥399</span></div>
+
+    <div class="plans">
+      <!-- 试用 -->
+      <div class="plan reveal">
+        <h3>试用版</h3>
+        <div class="sub">先试后买，功能不做阉割</div>
+        <div class="price"><span class="cur">¥</span><span class="num">0</span><span class="per">/ 30 天</span></div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>全功能试用 30 天</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>不限图纸数量与翻译次数</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>到期后再决定是否购买</li>
+        </ul>
+        <a class="btn btn-line" href="https://github.com/Jsons-03/CadTranslatePlugin/releases/latest" target="_blank" rel="noopener">免费下载试用</a>
+      </div>
+
+      <!-- 个人版 -->
+      <div class="plan hot reveal">
+        <span class="badge-hot">★ 最受欢迎 · 主力推荐</span>
+        <h3>个人版 · 永久</h3>
+        <div class="sub">送给个人工程师、外贸业务、小微设备厂</div>
+        <div class="price"><span class="cur">¥</span><span class="num">299</span><span class="per">/ 永久</span></div>
+        <div style="font-size:13px;color:var(--muted)"><span class="old">标准价 ¥399</span><span class="save">首发省 ¥100</span></div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>绑定 1 台电脑，永久使用</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>1 年内免费升级新版本</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>每年 1 次免费换机重签</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>全部功能（含 Excel 术语导入）</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>离线激活，不依赖任何服务器</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="个人版·永久（¥299）">购买此套餐</button>
+      </div>
+
+      <!-- 年租 -->
+      <div class="plan reveal">
+        <h3>年租版</h3>
+        <div class="sub">适合短期海外项目或走年度预算</div>
+        <div class="price"><span class="cur">¥</span><span class="num">199</span><span class="per">/ 年</span></div>
+        <div style="font-size:13px;color:var(--muted)">续费享 9 折</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>1 台电脑 1 年授权</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>全部功能</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>期内免费升级</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>到期可随时补差价升级永久版</li>
+        </ul>
+        <button class="btn btn-line" data-plan="年租版（¥199/年）">选择年租版</button>
+      </div>
+
+      <!-- 企业版 -->
+      <div class="plan reveal">
+        <h3>企业版</h3>
+        <div class="sub">设备厂技术部、设计院、工程公司</div>
+        <div class="price"><span class="cur">¥</span><span class="num">699</span><span class="per">/ 台 · 5 台起</span></div>
+        <div style="font-size:13px;color:var(--muted)">5 台合计 ¥3,495</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>可开普票 / 专票</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>批量机器码集中签发</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>优先远程支持</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>每年 2 次换机 / 台</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.2 14.6L4 10.4l1.4-1.4 2.8 2.8 6.4-6.4L16 6.8z"/></svg>赠送 1 套业务术语库定制</li>
+        </ul>
+        <button class="btn btn-line" data-plan="企业版（¥699/台，5 台起）">咨询企业采购</button>
+      </div>
+    </div>
+
+    <div class="extras">
+      <div class="extra"><b>行业术语库定制</b><span><em>¥500 / 套起</em> · 按你的产品和行业整理中英 / 中西 / 中巴葡术语，导入即用</span></div>
+      <div class="extra"><b>图纸代翻译服务</b><span><em>¥50–150 / 张</em> · 视幅面与密度，急单可加急</span></div>
+      <div class="extra"><b>远程安装教学</b><span><em>¥99 / 次</em> · 新客户首单免费，含 API Key 配置指导</span></div>
+      <div class="extra"><b>渠道合作价</b><span><em>5–10 台 7 折 · 10 台以上 6 折</em> · 翻译公司 / 设计院 / CAD 培训机构</span></div>
+    </div>
+    <div class="price-note">以上为人民币含税参考价；渠道及 10 台以上批量采购请通过邮件洽谈。换机政策：个人版每年 1 次免费，超出 ¥50/次。</div>
+  </div>
+</section>
+
+<!-- ================= 购买流程 ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">购买流程</span>
+      <h2>选套餐 → 付款 → 发机器码 → 收激活码</h2>
+      <p>全程人工签发，通常当天完成；激活码绑定你的电脑，离线可用。</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>选套餐并联系我们</h3><p>点上方「购买此套餐」选中版本，通过<strong>邮件</strong>或 <strong>GitHub Issue</strong> 发送购买意向，我们回复收款方式并确认订单。</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>付款</h3><p>支持微信 / 支付宝 / 对公转账；企业版可开普票或专票。付款后我们会给你下单编号。</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>发送本机机器码</h3><p>安装插件，打开主面板点顶部「授权」状态胶囊（或命令 <code>CADTSETUP</code>），在「授权激活」窗口点「复制机器码」发给我们。</p></div>
+      <div class="step reveal"><div class="n">4</div><h3>粘贴激活码完成激活</h3><p>收到激活码后粘贴到「授权激活」窗口，点「激活」即解锁。全程 1 对 1 售后，出问题输入 <code>CADTDIAG</code> 发诊断包即可定位。</p></div>
+    </div>
+
+    <!-- 下单区 -->
+    <div class="buybox" id="buy">
+      <div>
+        <h3>立即购买 / 获取激活码</h3>
+        <p>点上方任意套餐的「购买此套餐」会自动带上所选版本；也可以直接把需求发到下面任一渠道。</p>
+        <div class="chosen">当前选择：</div>
+        <div><span class="chosen-pill" id="chosenPlan">尚未选择套餐（可点击上方定价卡片选择）</span></div>
+        <div class="buy-small" style="margin-top:16px">
+          商务邮箱：<a href="mailto:minyong.business@gmail.com" style="color:var(--gold)">minyong.business@gmail.com</a> · 24 小时内回复<br>
+          邮件里请写明：套餐、开票需求（选填）、你的机器码（可在插件「授权激活」窗口复制）。
+        </div>
+      </div>
+      <div class="buy-actions">
+        <a class="btn btn-gold" id="mailBtn" href="mailto:minyong.business@gmail.com?subject=%5B%E8%B4%AD%E4%B9%B0%E5%92%A8%E8%AF%A2%5D%20CAD%20%E4%B8%80%E9%94%AE%E7%BF%BB%E8%AF%91%E6%8F%92%E4%BB%B6">✉ 邮件下单 / 咨询（推荐）</a>
+        <a class="btn btn-ghost" id="issueBtn" href="https://github.com/Jsons-03/CadTranslatePlugin/issues/new" target="_blank" rel="noopener">在 GitHub 提交购买意向</a>
+        <div class="buy-small">提示：GitHub Issue 是公开的，请勿在其中填写机器码、手机号等个人信息，敏感信息请走邮件。企业批量采购/渠道合作请在邮件标题注明「企业采购」或「渠道合作」。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 安装说明 ================= -->
+<section id="install" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">安装与下载</span>
+      <h2>三步装好，不需要管理员权限</h2>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>安装步骤</h3>
+        <ol class="ol">
+          <li>打开 <a href="https://github.com/Jsons-03/CadTranslatePlugin/releases/latest" target="_blank" rel="noopener"><b>Releases</b></a> 下载最新版 <code>CadTranslatePlugin_v1.25.zip</code>，解压到临时目录。</li>
+          <li><b>关闭 AutoCAD</b>，双击运行 <code>install.cmd</code>（自动安装到当前用户目录；升级会先备份旧版为 <code>.bak_日期_时间</code>）。</li>
+          <li>打开 AutoCAD，命令行输入 <code>CADTR</code> 打开主面板；首次使用点右上角齿轮填写 DeepSeek / 百度翻译 API Key，即可开始 30 天全功能试用。</li>
+        </ol>
+        <dl class="spec">
+          <dt>运行环境</dt><dd>Windows 10 / 11 64 位，.NET Framework 4.8，<b>AutoCAD 2022</b>（其他 CAD 版本购买前请先咨询）</dd>
+          <dt>常用命令</dt><dd><code>CADTR</code> / <code>CADTRANSLATE</code> 主面板 · <code>CADTSETUP</code> 设置 · <code>CADTDIAG</code> 诊断包 · <code>CADTUPDATE</code> 检查更新 · <code>CADTSCAN</code> 文字普查 · <code>CADTCACHE</code> 缓存管理</dd>
+          <dt>卸载</dt><dd>删除 <code>%APPDATA%\Autodesk\ApplicationPlugins\CadTranslatePlugin.bundle</code> 目录即可</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>为什么放心买</h3>
+        <ol class="ol">
+          <li><b>先试后买</b>：30 天全功能试用，用你自己的图纸验证效果再付钱。</li>
+          <li><b>成本透明</b>：翻译费按量直接付给 DeepSeek / 百度，价格以服务商为准；插件不抽成、不经手，也不绑你的账号。</li>
+          <li><b>图纸不出本机</b>：插件安装并运行在你的 AutoCAD 里，原始 DWG 文件不上传；只有提取出来的文字会发送到你设置好的翻译引擎。</li>
+          <li><b>不怕改乱图</b>：译文原位写回并保留字高/宽度因子/对齐方式；「撤销上次翻译」可还原到翻译前状态。</li>
+          <li><b>持续更新</b>：内置自动检查更新（当前 v1.25，含品牌化新界面与 Excel 术语导入），修复与优化会持续推送。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">常见问题</span>
+      <h2>买之前最常被问到的 8 个问题</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>翻译费用怎么算？会不会用着用着还要交钱？</summary>
+        <div class="a"><p>软件本身是一次买断（或按你选的年租版），没有后续强制收费。翻译引擎用的是<b>你自己的 DeepSeek 或百度翻译 API Key</b>，翻译按量计费由服务商直接扣你账户里的钱，我们不经手、不抽成，也不限制翻译次数。</p></div>
+      </details>
+      <details>
+        <summary>图纸会不会泄露？</summary>
+        <div class="a"><p>插件安装在你的电脑里，原始 DWG 文件不上传、不外发；只有被提取出来的文字会发送到你设置好的翻译引擎（DeepSeek 或百度），API Key 用 Windows 当前用户 DPAPI 加密后只存在你本机。</p></div>
+      </details>
+      <details>
+        <summary>翻完会不会把图弄乱、字盖住图？</summary>
+        <div class="a"><p>不会。译文原位写回并保留原有对齐方式；文字超宽时先逐级缩小字高（最低 0.75 倍）再压宽度因子，多行文字自动换行，表格单元格按列宽自适应。主面板还有「撤销上次翻译」，可一键还原。</p></div>
+      </details>
+      <details>
+        <summary>支持哪些语言？</summary>
+        <div class="a"><p>源语言支持中文（或自动识别），目标语言支持 English、Español（西班牙语）、Português (Brasil)（巴西葡萄牙语），也支持回译中文。内置中英、中西、中巴葡专业术语库，适合拉美、巴西、西语区项目。</p></div>
+      </details>
+      <details>
+        <summary>我的 CAD 版本不是 2022 能用吗？</summary>
+        <div class="a"><p>当前正式安装包针对 <b>AutoCAD 2022（Windows 64 位）</b>编译验证。其他版本（2018–2024）请在购买前把版本号发邮件咨询，我们会确认能否适配后再收款。</p></div>
+      </details>
+      <details>
+        <summary>换电脑、重装系统怎么办？</summary>
+        <div class="a"><p>激活码绑定机器码。个人版每年 1 次免费换机重签（凭购买记录），超出每次 ¥50；企业版每台每年 2 次。直接把新机器码发给我们重新签发即可。</p></div>
+      </details>
+      <details>
+        <summary>可以开发票吗？</summary>
+        <div class="a"><p>企业版（5 台起）可开普票或专票；个人版如需发票请邮件说明。批量采购、翻译公司 / 设计院 / CAD 培训机构等渠道合作请邮件注明「企业采购 / 渠道合作」。</p></div>
+      </details>
+      <details>
+        <summary>激活流程复杂吗？</summary>
+        <div class="a"><p>不复杂：安装后在面板点「授权」状态胶囊打开「授权激活」窗口，点「复制机器码」→ 发给销售方 → 收到激活码粘贴进去点「激活」，10 秒完成，之后离线也能用。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 底部 CTA ================= -->
+<div class="cta-final">
+  <div class="wrap">
+    <h2>先下载试用 30 天，用你自己的图说话</h2>
+    <p>安装只需 1 分钟，不满意不花钱。首发前 50 台 ¥299。</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#buy">立即购买 ¥299 起</a>
+      <a class="btn btn-ghost" href="https://github.com/Jsons-03/CadTranslatePlugin/releases/latest" target="_blank" rel="noopener">免费下载试用</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 CAD 一键翻译插件 · CadTranslatePlugin v1.25</div>
+    <div class="links">
+      <a href="https://github.com/Jsons-03/CadTranslatePlugin" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/Jsons-03/CadTranslatePlugin/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+      <a href="https://github.com/Jsons-03/CadTranslatePlugin/releases" target="_blank" rel="noopener">下载安装包</a>
+      <a href="./CAD%E4%B8%80%E9%94%AE%E7%BF%BB%E8%AF%91%E6%8F%92%E4%BB%B6%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6_V2.pdf" target="_blank" rel="noopener">使用说明书 PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var REPO = 'Jsons-03/CadTranslatePlugin';
+  var EMAIL = 'minyong.business@gmail.com';
+  var chosen = '';
+  var chosenEl = document.getElementById('chosenPlan');
+  var mailBtn = document.getElementById('mailBtn');
+  var issueBtn = document.getElementById('issueBtn');
+
+  function buildBody(plan, forIssue) {
+    var lines = [];
+    lines.push('套餐：' + (plan || '（请选择：个人版永久 / 年租版 / 企业版）'));
+    if (forIssue) {
+      lines.push('备注：（请简述需求、台数、开票需求等，不要填写机器码等个人信息）');
+    } else {
+      lines.push('本机机器码：（在插件主面板点「授权」→「复制机器码」后粘贴到这里）');
+      lines.push('开票需求：（选填，企业版可开普票/专票）');
+      lines.push('备注：');
+    }
+    return lines.join('\n');
+  }
+
+  function refresh() {
+    var plan = chosen || '个人版·永久（¥299）';
+    if (chosen) {
+      chosenEl.textContent = chosen;
+    }
+    mailBtn.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('[购买咨询] ' + plan) + '&body=' + encodeURIComponent(buildBody(plan, false));
+    issueBtn.href = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('[购买咨询] ' + plan) + '&body=' + encodeURIComponent(buildBody(plan, true));
+  }
+
+  document.querySelectorAll('[data-plan]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chosen = btn.getAttribute('data-plan');
+      chosenEl.textContent = chosen;
+      refresh();
+      document.getElementById('buy').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  refresh();
+
+  // 滚动出现动画
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
